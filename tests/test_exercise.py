@@ -2,7 +2,7 @@
 import pandas as pd
 
 from src.exercise import find_best_route
-
+from src.agent import select_route
 
 def test_find_best_route():
     routes = pd.DataFrame([
@@ -99,3 +99,35 @@ def test_remember_preference():
         # With remembering the preference: choose the cleaner route
         _, with_memory = find_best_route(routes, "J02", 5)
         assert with_memory["route_id"] == "J02_B"
+
+def test_agent_vs_rule_based():
+    project_root = Path(__file__).resolve().parents[1]
+
+    routes_path = project_root / "src" / "routes.csv"
+    routes, _ = load_data(
+        routes_path,
+        project_root / "src" / "feedback.csv"
+    )
+
+    preferences = {
+        "fastest": 0,
+        "balanced": 3,
+        "lowest_pollution": 5
+    }
+
+    for journey_id in ["J01", "J02"]:
+        for preference, max_extra in preferences.items():
+
+            agent_route = select_route(
+                routes,
+                journey_id,
+                preference
+            )
+
+            _, rule_route = find_best_route(
+                routes,
+                journey_id,
+                max_extra
+            )
+
+            assert agent_route["route_id"] == rule_route["route_id"]
