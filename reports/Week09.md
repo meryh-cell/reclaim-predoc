@@ -1,7 +1,5 @@
 # Week 09 – Human–AI Interaction and Reciprocal Learning
 
-**Period:** 28 December 2026 – 3 January 2027
-
 ## 1. Training: Guidelines for Human–AI Interaction
 
 This week, I studied the Human–AI Interaction Guidelines proposed by Amershi et al. (2019).
