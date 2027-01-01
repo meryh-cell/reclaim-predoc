@@ -1,4 +1,4 @@
-Reading: Zagalsky et al. (2021)
+## Reading: Zagalsky et al. (2021)
 
 **Article:** The Design of Reciprocal Learning Between Human and Artificial Intelligence.
 
